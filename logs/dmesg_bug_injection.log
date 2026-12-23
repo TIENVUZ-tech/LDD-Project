@@ -1,0 +1,3 @@
+[  702.247539] sbpipe: loaded 2 devices (major=248, capacity=4096)
+[  702.247607] sbpipe: FAULT INJECTION ENABLED (SBPIPE_BUG_NOLOCK)
+[  705.310114] sbpipe: unloaded

@@ -1,0 +1,55 @@
+=== sbpipe Test Suite (mode=full, kernel=5.15.163-edu, CPUs=6) ===
+[PASS] TC-02 - capacity param (reject <64, honor 1024)
+[PASS] TC-01 - Auto-created /dev/sbpipe0 & /dev/sbpipe1 (major=248, cap=4096)
+[PASS] TC-03 - Device isolation (/dev/sbpipe0 vs /dev/sbpipe1) (1 ms)
+[PASS] TC-04 - Stream semantics: lseek/pread/pwrite -> -ESPIPE (0 ms)
+[PASS] TC-05 - FIFO read order, removal, and ring wrap-around (2 ms)
+[PASS] TC-06 - Blocking read sleeps when empty and wakes on write (205 ms)
+[PASS] TC-07 - EOF semantics (immediate, multi-writer, drain+EOF) (226 ms)
+[PASS] TC-08 - Partial write when free < len (>64B and >capacity) (2 ms)
+[PASS] TC-09 - Blocking write sleeps when full and wakes on read (207 ms)
+[PASS] TC-10 - Atomic <= 64B write (no split & 6-writer no interleave) (640 ms)
+[PASS] TC-11 - O_NONBLOCK returns -EAGAIN instead of sleeping (1 ms)
+[PASS] TC-12 - Signal interruption returns -ERESTARTSYS (480 ms)
+[PASS] TC-13 - Invalid user pointer returns -EFAULT, buffer unchanged (2 ms)
+[PASS] TC-14 - poll() readiness (POLLIN, POLLOUT, blocking, POLLHUP) (611 ms)
+Summary: 12 passed, 0 failed (total 12)
+[PASS] TC-03..TC-14 - Functional test suite
+TC-16 Stress: /dev/sbpipe0 | 6W + 6R | 300s
+  [ 10s/300s] written=1499758 read=1499697 err=0
+  [ 20s/300s] written=2997218 read=2997150 err=0
+  [ 30s/300s] written=4441466 read=4441467 err=0
+  [ 40s/300s] written=5952986 read=5952986 err=0
+  [ 50s/300s] written=7462569 read=7462503 err=0
+  [ 60s/300s] written=8948570 read=8948503 err=0
+  [ 70s/300s] written=10475825 read=10475762 err=0
+  [ 80s/300s] written=12009933 read=12009871 err=0
+  [ 90s/300s] written=13521650 read=13521650 err=0
+  [100s/300s] written=15014147 read=15014081 err=0
+  [110s/300s] written=16497446 read=16497441 err=0
+  [120s/300s] written=17925044 read=17925044 err=0
+  [130s/300s] written=19404527 read=19404501 err=0
+  [140s/300s] written=20868671 read=20868603 err=0
+  [150s/300s] written=22351789 read=22351719 err=0
+  [160s/300s] written=23791280 read=23791216 err=0
+  [170s/300s] written=25298896 read=25298839 err=0
+  [180s/300s] written=26763490 read=26763485 err=0
+  [190s/300s] written=28190799 read=28190731 err=0
+  [200s/300s] written=29623841 read=29623775 err=0
+  [210s/300s] written=31117523 read=31117524 err=0
+  [220s/300s] written=32565497 read=32565429 err=0
+  [230s/300s] written=34030691 read=34030624 err=0
+  [240s/300s] written=35426136 read=35426071 err=0
+  [250s/300s] written=36887801 read=36887740 err=0
+  [260s/300s] written=38354883 read=38354818 err=0
+  [270s/300s] written=39799271 read=39799252 err=0
+  [280s/300s] written=41240760 read=41240759 err=0
+  [290s/300s] written=42688825 read=42688765 err=0
+  [300s/300s] written=44114177 read=44114120 err=0
+Elapsed: 300.12s | Written: 44114214 pkts | Read: 44114214 pkts | 8.97 MiB/s
+Errors -> magic:0 crc:0 partial:0 sys:0 dup:0 lost:0 ovf:0
+[PASS] TC-16 - Stress test
+[PASS] TC-16 - Stress (6W+6R, 300s)
+[PASS] TC-15 - rmmod protection & clean teardown
+[PASS] TC-17 - Kernel dmesg clean (/home/tienvv/sbpipe/logs/dmesg_final.log)
+=== FINAL EXIT: 0 ===

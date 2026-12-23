@@ -1,0 +1,7 @@
+[   57.180703] sbpipe: loading out-of-tree module taints kernel.
+[   57.188037] sbpipe: invalid capacity=32 (valid: 64..16777216)
+[   57.213211] sbpipe: loaded 2 devices (major=248, capacity=1024)
+[   57.249984] sbpipe: unloaded
+[   57.279504] sbpipe: loaded 2 devices (major=248, capacity=4096)
+[  232.653692] hrtimer: interrupt took 3420379 ns
+[  359.872624] sbpipe: unloaded

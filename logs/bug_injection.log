@@ -1,0 +1,23 @@
+=== sbpipe Test Suite (mode=bug, kernel=5.15.163-edu, CPUs=6) ===
+[PASS] TC-03 - Device isolation (/dev/sbpipe0 vs /dev/sbpipe1) (2 ms)
+[PASS] TC-04 - Stream semantics: lseek/pread/pwrite -> -ESPIPE (0 ms)
+[PASS] TC-05 - FIFO read order, removal, and ring wrap-around (2 ms)
+[PASS] TC-06 - Blocking read sleeps when empty and wakes on write (207 ms)
+[PASS] TC-07 - EOF semantics (immediate, multi-writer, drain+EOF) (227 ms)
+[PASS] TC-08 - Partial write when free < len (>64B and >capacity) (4 ms)
+[PASS] TC-09 - Blocking write sleeps when full and wakes on read (206 ms)
+  TC-10(B): interleaving at frame 415
+[FAIL] TC-10 - Atomic <= 64B write (no split & 6-writer no interleave) (288 ms)
+[PASS] TC-11 - O_NONBLOCK returns -EAGAIN instead of sleeping (0 ms)
+  FAIL [12B restart] line 790
+[FAIL] TC-12 - Signal interruption returns -ERESTARTSYS (476 ms)
+  FAIL [TC-13 intact] line 850
+[FAIL] TC-13 - Invalid user pointer returns -EFAULT, buffer unchanged (2 ms)
+[PASS] TC-14 - poll() readiness (POLLIN, POLLOUT, blocking, POLLHUP) (615 ms)
+Summary: 9 passed, 3 failed (total 12)
+TC-16 Stress: /dev/sbpipe0 | 6W + 6R | 20s
+  [ABORT] error limit reached at 1s
+Elapsed: 1.01s | Written: 50 pkts | Read: 0 pkts | 0.00 MiB/s
+Errors -> magic:50 crc:0 partial:0 sys:0 dup:0 lost:50 ovf:0
+[FAIL] TC-16 - Stress test
+[PASS] TC-18 - Bug detected on BUG_NOLOCK build
