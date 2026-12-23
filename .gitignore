@@ -1,0 +1,25 @@
+# Kernel module build artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.cmd
+.*.cmd
+*.order
+*.symvers
+.tmp_versions/
+.cache.mk
+Module.symvers
+modules.order
+
+# User-space test binaries
+tests/test_sbpipe
+tests/stress_sbpipe
+
+# Editor & OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
